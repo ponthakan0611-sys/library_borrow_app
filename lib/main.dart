@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'data/library_repository.dart';
 import 'models/app_models.dart';
 
@@ -230,7 +231,9 @@ class _BooksTabState extends State<BooksTab> {
   }
 
   void _showMsg(BuildContext context, String msg, {bool error = false}) {
-    ScaffoldMessenger.of(context).showSnackBar(
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
       SnackBar(
         content: Text(msg),
         backgroundColor: error ? const Color(0xFF7A1C1C) : const Color(0xFF2B2412),
@@ -395,6 +398,7 @@ class _BooksTabState extends State<BooksTab> {
                   itemBuilder: (context, i) {
                     final b = books[i];
                     return Card(
+                      key: ValueKey('book_${b.id}'),
                       margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
                         title: RichText(
@@ -427,14 +431,16 @@ class _BooksTabState extends State<BooksTab> {
                               ),
                             ),
                             FilledButton(
-                              onPressed: () {
-                                final err = widget.repo.borrowBook(b.id);
-                                _showMsg(
-                                  context,
-                                  err ?? 'ยืมหนังสือ "${b.title}" สำเร็จ',
-                                  error: err != null,
-                                );
-                              },
+                              onPressed: b.isAvailable
+                                  ? () {
+                                      final err = widget.repo.borrowBook(b.id);
+                                      _showMsg(
+                                        context,
+                                        err ?? 'ยืมหนังสือ "${b.title}" สำเร็จ',
+                                        error: err != null,
+                                      );
+                                    }
+                                  : null,
                               child: const Text('ยืมหนังสือ'),
                             ),
                           ],
@@ -449,21 +455,39 @@ class _BooksTabState extends State<BooksTab> {
   }
 }
 
-class HistoryTab extends StatelessWidget {
+class HistoryTab extends StatefulWidget {
   final LibraryRepository repo;
   const HistoryTab({super.key, required this.repo});
+
+  @override
+  State<HistoryTab> createState() => _HistoryTabState();
+}
+
+class _HistoryTabState extends State<HistoryTab> {
+  final Set<int> _returningIds = <int>{};
 
   String _fmt(DateTime dt) =>
       '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
 
+  void _showReturnMsg(BuildContext context, String msg, {bool error = false}) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.clearSnackBars();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: error ? const Color(0xFF7A1C1C) : const Color(0xFF2B2412),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (repo.currentUser == null) {
+    if (widget.repo.currentUser == null) {
       return const Center(
         child: Text('กรุณาเข้าสู่ระบบที่แท็บ "เข้าสู่ระบบ/สมัคร" เพื่อดูประวัติและคืนหนังสือ'),
       );
     }
-    final list = repo.recordsForCurrentUser();
+    final list = widget.repo.recordsForCurrentUser();
     if (list.isEmpty) return const Center(child: Text('ยังไม่มีประวัติการยืมคืน'));
 
     return ListView.builder(
@@ -471,7 +495,10 @@ class HistoryTab extends StatelessWidget {
       itemCount: list.length,
       itemBuilder: (context, i) {
         final r = list[i];
+        final isBusy = _returningIds.contains(r.id);
+
         return Card(
+          key: ValueKey('record_${r.id}'),
           margin: const EdgeInsets.only(bottom: 12),
           child: ListTile(
             title: Text(
@@ -485,13 +512,19 @@ class HistoryTab extends StatelessWidget {
             trailing: r.isReturned
                 ? const Chip(label: Text('คืนแล้ว'))
                 : OutlinedButton(
-                    onPressed: () {
-                      final err = repo.returnBook(r.id);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(err ?? 'คืนหนังสือ "${r.bookTitle}" แล้ว')),
-                      );
-                    },
-                    child: const Text('คืนหนังสือ'),
+                    onPressed: isBusy
+                        ? null
+                        : () {
+                            setState(() => _returningIds.add(r.id));
+                            final err = widget.repo.returnBook(r.id);
+                            setState(() => _returningIds.remove(r.id));
+                            _showReturnMsg(
+                              context,
+                              err ?? 'คืนหนังสือ "${r.bookTitle}" แล้ว',
+                              error: err != null,
+                            );
+                          },
+                    child: Text(isBusy ? 'กำลังคืน...' : 'คืนหนังสือ'),
                   ),
           ),
         );
@@ -613,22 +646,40 @@ class _AuthTabState extends State<AuthTab> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0x99D4AF37)),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'UID ประจำตัวบัญชีของคุณ',
-                    style: TextStyle(fontSize: 12, color: Color(0xFFD8D0BE)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'UID ประจำตัวบัญชีของคุณ',
+                        style: TextStyle(fontSize: 12, color: Color(0xFFD8D0BE)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        createdUid!,
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 3,
+                          color: Color(0xFFF3E5AB),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    createdUid!,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 3,
-                      color: Color(0xFFF3E5AB),
-                    ),
+                  IconButton(
+                    tooltip: 'คัดลอก UID',
+                    icon: const Icon(Icons.copy, color: Color(0xFFD4AF37)),
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: createdUid!));
+                      if (!context.mounted) return;
+                      final messenger = ScaffoldMessenger.of(context);
+                      messenger.clearSnackBars();
+                      messenger.showSnackBar(
+                        const SnackBar(content: Text('คัดลอก UID แล้ว')),
+                      );
+                    },
                   ),
                 ],
               ),

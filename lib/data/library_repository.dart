@@ -37,7 +37,7 @@ class LibraryRepository extends ChangeNotifier {
       id: 1,
       title: 'พื้นฐาน Flutter และ Dart',
       author: 'ทีมวิศวกรรม',
-      isAvailable: false,
+      isAvailable: true,
     ),
     const BookItem(
       id: 2,
@@ -61,6 +61,7 @@ class LibraryRepository extends ChangeNotifier {
       bookTitle: 'พื้นฐาน Flutter และ Dart',
       userName: 'สมชาย ใจดี',
       borrowDate: DateTime.now().subtract(const Duration(days: 3)),
+      returnDate: DateTime.now().subtract(const Duration(days: 1)),
     ),
     BorrowRecord(
       id: 2,
@@ -100,6 +101,18 @@ class LibraryRepository extends ChangeNotifier {
     } while (_users.any((u) => u.uid == candidate));
     return candidate;
   }
+
+  int _nextUserId() => _users.isEmpty
+      ? 1
+      : _users.map((e) => e.id).reduce((a, b) => a > b ? a : b) + 1;
+
+  int _nextBookId() => _books.isEmpty
+      ? 1
+      : _books.map((e) => e.id).reduce((a, b) => a > b ? a : b) + 1;
+
+  int _nextRecordId() => _records.isEmpty
+      ? 1
+      : _records.map((e) => e.id).reduce((a, b) => a > b ? a : b) + 1;
 
   List<BookItem> searchBooks({String query = '', bool? onlyAvailable}) {
     final normalizedQuery = _normalizeSearchText(query);
@@ -175,7 +188,7 @@ class LibraryRepository extends ChangeNotifier {
     }
 
     final created = UserAccount(
-      id: _users.isEmpty ? 1 : _users.last.id + 1,
+      id: _nextUserId(),
       uid: _generateUniqueUid(),
       username: u,
       password: password,
@@ -200,7 +213,7 @@ class LibraryRepository extends ChangeNotifier {
     }
     _books.add(
       BookItem(
-        id: _books.isEmpty ? 1 : _books.last.id + 1,
+        id: _nextBookId(),
         title: t,
         author: a,
         isAvailable: true,
@@ -224,7 +237,7 @@ class LibraryRepository extends ChangeNotifier {
     _records.insert(
       0,
       BorrowRecord(
-        id: _records.isEmpty ? 1 : _records.last.id + 1,
+        id: _nextRecordId(),
         userId: user.id,
         bookId: book.id,
         bookTitle: book.title,
@@ -240,12 +253,19 @@ class LibraryRepository extends ChangeNotifier {
     final recIndex = _records.indexWhere((r) => r.id == recordId);
     if (recIndex == -1) return 'ไม่พบรายการยืมนี้';
     final rec = _records[recIndex];
-    if (rec.isReturned) return 'รายการนี้คืนหนังสือไปแล้ว';
+    if (rec.returnDate != null) return 'รายการนี้คืนหนังสือไปแล้ว';
 
-    _records[recIndex] = rec.copyWith(returnDate: DateTime.now());
-    final bookIndex = _books.indexWhere((b) => b.id == rec.bookId);
-    if (bookIndex != -1) {
-      _books[bookIndex] = _books[bookIndex].copyWith(isAvailable: true);
+    final now = DateTime.now();
+    _records[recIndex] = rec.copyWith(returnDate: now);
+
+    final hasOtherActiveLoan = _records.any(
+      (r) => r.bookId == rec.bookId && r.returnDate == null,
+    );
+    if (!hasOtherActiveLoan) {
+      final bookIndex = _books.indexWhere((b) => b.id == rec.bookId);
+      if (bookIndex != -1) {
+        _books[bookIndex] = _books[bookIndex].copyWith(isAvailable: true);
+      }
     }
     notifyListeners();
     return null;
