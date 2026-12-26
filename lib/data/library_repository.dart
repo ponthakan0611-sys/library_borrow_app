@@ -33,22 +33,119 @@ class LibraryRepository extends ChangeNotifier {
   ];
 
   final List<BookItem> _books = [
+    // หนังสือ (5 เล่ม)
     const BookItem(
       id: 1,
       title: 'พื้นฐาน Flutter และ Dart',
       author: 'ทีมวิศวกรรม',
+      category: 'หนังสือ',
+      year: 2025,
+      pages: 312,
+      description: 'ปูพื้นฐานการสร้างแอปข้ามแพลตฟอร์มด้วย Flutter, Widget Lifecycle และการจัดการ State แบบเข้าใจง่าย',
+      coverUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
       isAvailable: true,
     ),
     const BookItem(
       id: 2,
       title: 'การออกแบบฐานข้อมูลเชิงสัมพันธ์',
       author: 'อ.สมศักดิ์',
+      category: 'หนังสือ',
+      year: 2024,
+      pages: 278,
+      description: 'ครอบคลุม E-R Diagram, Normalization, SQL Query และการออกแบบ Schema สำหรับระบบขนาดกลางถึงใหญ่',
+      coverUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80',
       isAvailable: true,
     ),
     const BookItem(
       id: 3,
       title: 'วิศวกรรมซอฟต์แวร์เบื้องต้น',
       author: 'อ.วิภา',
+      category: 'หนังสือ',
+      year: 2024,
+      pages: 256,
+      description: 'วงจรการพัฒนาซอฟต์แวร์ UML การวางแผน Requirement การทดสอบระบบ และการดูแลรักษาโค้ด',
+      coverUrl: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+    const BookItem(
+      id: 4,
+      title: 'โครงสร้างข้อมูลและอัลกอริทึม',
+      author: 'ดร.กิตติพงษ์',
+      category: 'หนังสือ',
+      year: 2025,
+      pages: 410,
+      description: 'เจาะลึก Array, Linked List, Tree, Graph, Sorting และเทคนิคการวิเคราะห์ Time/Space Complexity',
+      coverUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+    const BookItem(
+      id: 5,
+      title: 'Docker และ DevOps ภาคปฏิบัติ',
+      author: 'คุณธนากร',
+      category: 'หนังสือ',
+      year: 2026,
+      pages: 294,
+      description: 'เรียนรู้การเขียน Dockerfile, Docker Compose, CI/CD Pipeline และการ Deploy เซอร์วิสอย่างเป็นระบบ',
+      coverUrl: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+
+    // นิตยสาร (3 เล่ม)
+    const BookItem(
+      id: 6,
+      title: 'นิตยสาร Tech & AI ฉบับที่ 18',
+      author: 'กองบรรณาธิการ Tech',
+      category: 'นิตยสาร',
+      year: 2026,
+      pages: 118,
+      description: 'สรุปเทรนด์ AI Agent, Edge Computing และสัมภาษณ์นักพัฒนาซอฟต์แวร์รุ่นใหม่',
+      coverUrl: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+    const BookItem(
+      id: 7,
+      title: 'นิตยสาร Design Craft ฉบับพิเศษ',
+      author: 'สตูดิโอสร้างสรรค์',
+      category: 'นิตยสาร',
+      year: 2025,
+      pages: 96,
+      description: 'รวมไอเดียจัดเลย์เอาต์ UI/UX, ระบบสี และงานกราฟิกแนวญี่ปุ่นร่วมสมัย',
+      coverUrl: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+    const BookItem(
+      id: 8,
+      title: 'นิตยสาร Maker & IoT Monthly',
+      author: 'ชุมชนฮาร์ดแวร์',
+      category: 'นิตยสาร',
+      year: 2026,
+      pages: 104,
+      description: 'โปรเจกต์ ESP32, เซ็นเซอร์วัดค่าสิ่งแวดล้อม และเทคนิคบัดกรีวงจรให้ทนทาน',
+      coverUrl: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+
+    // หนังสือพิมพ์ (2 เล่ม)
+    const BookItem(
+      id: 9,
+      title: 'หนังสือพิมพ์รายวัน เศรษฐกิจดิจิทัล',
+      author: 'ฝ่ายข่าวเศรษฐกิจ',
+      category: 'หนังสือพิมพ์',
+      year: 2026,
+      pages: 32,
+      description: 'รายงานตลาดเทคโนโลยี การลงทุนโครงสร้างพื้นฐานคลาวด์ และนโยบายดิจิทัลประจำวัน',
+      coverUrl: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80',
+      isAvailable: true,
+    ),
+    const BookItem(
+      id: 10,
+      title: 'หนังสือพิมพ์ความมั่นคงไซเบอร์',
+      author: 'สำนักข่าวไซเบอร์',
+      category: 'หนังสือพิมพ์',
+      year: 2026,
+      pages: 28,
+      description: 'สรุปช่องโหว่สำคัญรายสัปดาห์ แนวทางรับมือ Ransomware และกรณีศึกษาจากองค์กรจริง',
+      coverUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80',
       isAvailable: true,
     ),
   ];
@@ -125,10 +222,12 @@ class LibraryRepository extends ChangeNotifier {
 
       final title = _normalizeSearchText(book.title);
       final author = _normalizeSearchText(book.author);
+      final category = _normalizeSearchText(book.category);
       final idText = book.id.toString();
 
       return title.contains(normalizedQuery) ||
           author.contains(normalizedQuery) ||
+          category.contains(normalizedQuery) ||
           idText == normalizedQuery;
     }).toList();
 
@@ -170,21 +269,27 @@ class LibraryRepository extends ChangeNotifier {
     }
   }
 
+  void logout() {
+    currentUser = null;
+    notifyListeners();
+  }
+
   ({String? error, UserAccount? createdUser}) register({
     required String username,
     required String password,
     required String fullName,
   }) {
-    final u = username.trim();
+    final u = username.trim().toLowerCase();
     final name = fullName.trim();
-    if (u.isEmpty || password.isEmpty || name.isEmpty) {
+
+    if (name.isEmpty || u.isEmpty || password.isEmpty) {
       return (
-        error: 'กรุณากรอกข้อมูลสมัครสมาชิกให้ครบถ้วน',
+        error: 'กรุณากรอกชื่อ-นามสกุล ชื่อผู้ใช้ และรหัสผ่านให้ครบถ้วน',
         createdUser: null,
       );
     }
-    if (_users.any((item) => item.username.toLowerCase() == u.toLowerCase())) {
-      return (error: 'ชื่อผู้ใช้นี้มีอยู่ในระบบแล้ว', createdUser: null);
+    if (_users.any((item) => item.username.toLowerCase() == u)) {
+      return (error: 'ชื่อผู้ใช้นี้ถูกใช้งานแล้ว', createdUser: null);
     }
 
     final created = UserAccount(
@@ -196,42 +301,22 @@ class LibraryRepository extends ChangeNotifier {
       role: UserRole.member,
     );
     _users.add(created);
+    currentUser = created;
     notifyListeners();
     return (error: null, createdUser: created);
   }
 
-  void logout() {
-    currentUser = null;
-    notifyListeners();
-  }
-
-  String? addBook(String title, String author) {
-    final t = title.trim();
-    final a = author.trim();
-    if (t.isEmpty || a.isEmpty) {
-      return 'กรุณากรอกชื่อหนังสือและผู้แต่งให้ครบถ้วน';
-    }
-    _books.add(
-      BookItem(
-        id: _nextBookId(),
-        title: t,
-        author: a,
-        isAvailable: true,
-      ),
-    );
-    notifyListeners();
-    return null;
-  }
-
   String? borrowBook(int bookId) {
     final user = currentUser;
-    if (user == null) return 'กรุณาเข้าสู่ระบบก่อนยืมหนังสือ';
-    final bookIndex = _books.indexWhere((b) => b.id == bookId);
-    if (bookIndex == -1) return 'ไม่พบหนังสือเล่มนี้';
-    final book = _books[bookIndex];
-    if (!book.isAvailable) {
-      return 'หนังสือเล่มนี้ถูกยืมไปแล้ว ไม่สามารถยืมซ้ำได้';
+    if (user == null) {
+      return 'กรุณาเข้าสู่ระบบก่อนยืมหนังสือ';
     }
+
+    final bookIndex = _books.indexWhere((b) => b.id == bookId);
+    if (bookIndex == -1) return 'ไม่พบรายการนี้';
+
+    final book = _books[bookIndex];
+    if (!book.isAvailable) return 'รายการนี้ถูกยืมไปแล้ว';
 
     _books[bookIndex] = book.copyWith(isAvailable: false);
     _records.insert(
@@ -250,23 +335,53 @@ class LibraryRepository extends ChangeNotifier {
   }
 
   String? returnBook(int recordId) {
-    final recIndex = _records.indexWhere((r) => r.id == recordId);
-    if (recIndex == -1) return 'ไม่พบรายการยืมนี้';
-    final rec = _records[recIndex];
-    if (rec.returnDate != null) return 'รายการนี้คืนหนังสือไปแล้ว';
+    final recordIndex = _records.indexWhere((r) => r.id == recordId);
+    if (recordIndex == -1) return 'ไม่พบรายการยืมนี้';
 
-    final now = DateTime.now();
-    _records[recIndex] = rec.copyWith(returnDate: now);
+    final record = _records[recordIndex];
+    if (record.isReturned) return 'รายการนี้คืนแล้ว';
 
-    final hasOtherActiveLoan = _records.any(
-      (r) => r.bookId == rec.bookId && r.returnDate == null,
-    );
-    if (!hasOtherActiveLoan) {
-      final bookIndex = _books.indexWhere((b) => b.id == rec.bookId);
-      if (bookIndex != -1) {
-        _books[bookIndex] = _books[bookIndex].copyWith(isAvailable: true);
-      }
+    _records[recordIndex] = record.copyWith(returnDate: DateTime.now());
+
+    final bookIndex = _books.indexWhere((b) => b.id == record.bookId);
+    if (bookIndex != -1) {
+      _books[bookIndex] = _books[bookIndex].copyWith(isAvailable: true);
     }
+
+    notifyListeners();
+    return null;
+  }
+
+  String? addBook(
+    String title,
+    String author, {
+    String category = 'หนังสือ',
+    int year = 2026,
+    int pages = 200,
+    String description = '',
+    String coverUrl = '',
+  }) {
+    final t = title.trim();
+    final a = author.trim();
+    if (t.isEmpty || a.isEmpty) {
+      return 'กรุณากรอกชื่อและผู้แต่งให้ครบถ้วน';
+    }
+
+    _books.add(
+      BookItem(
+        id: _nextBookId(),
+        title: t,
+        author: a,
+        category: category.trim().isEmpty ? 'หนังสือ' : category.trim(),
+        year: year,
+        pages: pages <= 0 ? 200 : pages,
+        description: description.trim().isEmpty
+            ? 'ยังไม่มีคำอธิบายเพิ่มเติมสำหรับรายการนี้'
+            : description.trim(),
+        coverUrl: coverUrl.trim(),
+        isAvailable: true,
+      ),
+    );
     notifyListeners();
     return null;
   }

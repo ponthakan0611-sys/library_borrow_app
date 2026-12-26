@@ -1,4 +1,4 @@
-enum UserRole { member, admin }
+enum UserRole { admin, member }
 
 class UserAccount {
   final int id;
@@ -22,20 +22,45 @@ class BookItem {
   final int id;
   final String title;
   final String author;
+  final String category;
+  final int year;
+  final int pages;
+  final String description;
+  final String coverUrl;
   final bool isAvailable;
 
   const BookItem({
     required this.id,
     required this.title,
     required this.author,
+    this.category = 'ทั่วไป',
+    this.year = 2025,
+    this.pages = 200,
+    this.description = '',
+    this.coverUrl = '',
     required this.isAvailable,
   });
 
-  BookItem copyWith({bool? isAvailable}) {
+  BookItem copyWith({
+    int? id,
+    String? title,
+    String? author,
+    String? category,
+    int? year,
+    int? pages,
+    String? description,
+    String? coverUrl,
+    bool? isAvailable,
+  }) {
     return BookItem(
-      id: id,
-      title: title,
-      author: author,
+      id: id ?? this.id,
+      title: title ?? this.title,
+      author: author ?? this.author,
+      category: category ?? this.category,
+      year: year ?? this.year,
+      pages: pages ?? this.pages,
+      description: description ?? this.description,
+      coverUrl: coverUrl ?? this.coverUrl,
       isAvailable: isAvailable ?? this.isAvailable,
     );
   }
@@ -62,14 +87,22 @@ class BorrowRecord {
 
   bool get isReturned => returnDate != null;
 
-  BorrowRecord copyWith({DateTime? returnDate}) {
+  BorrowRecord copyWith({
+    int? id,
+    int? userId,
+    int? bookId,
+    String? bookTitle,
+    String? userName,
+    DateTime? borrowDate,
+    DateTime? returnDate,
+  }) {
     return BorrowRecord(
-      id: id,
-      userId: userId,
-      bookId: bookId,
-      bookTitle: bookTitle,
-      userName: userName,
-      borrowDate: borrowDate,
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      bookId: bookId ?? this.bookId,
+      bookTitle: bookTitle ?? this.bookTitle,
+      userName: userName ?? this.userName,
+      borrowDate: borrowDate ?? this.borrowDate,
       returnDate: returnDate ?? this.returnDate,
     );
   }
